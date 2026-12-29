@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Connect Chennai — Student Events Across Chennai Colleges</title>
+  <meta name="description" content="Discover and register for Creative, Learning, and Social student events across Chennai colleges with INR pricing, poster previews, browser-saved picks, and simulated demo checkout.">
+  <meta property="og:title" content="Campus Connect Chennai — Student Events Across Chennai Colleges">
+  <meta property="og:description" content="Discover and register for Creative, Learning, and Social student events across Chennai colleges with INR pricing, poster previews, browser-saved picks, and simulated demo checkout.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./index.css">
+</head>
+<body>
+  <!-- Top Bar: Strict 3-Zone Contract -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark">Campus Connect Chennai</a>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#events" class="nav-link">Events</a>
+        <a href="#colleges" class="nav-link">Colleges</a>
+        <a href="#host" class="nav-link">Host Event</a>
+        <button type="button" class="nav-link" data-open-drawer="saved">Saved</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" data-open-drawer="passes">My Passes</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+      <a href="#events" class="mobile-nav-link" data-close-mobile>Events</a>
+      <a href="#colleges" class="mobile-nav-link" data-close-mobile>Colleges</a>
+      <a href="#host" class="mobile-nav-link" data-close-mobile>Host Event</a>
+      <button type="button" class="mobile-nav-link" data-open-drawer="saved" data-close-mobile>Saved Events</button>
+      <button type="button" class="mobile-nav-link" data-open-drawer="passes" data-close-mobile>My Registrations</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">Chennai Inter-College Calendar · Jan – Feb 2027</p>
+            <h1 class="hero-title">Student events across Chennai, in one calm place.</h1>
+            <p class="hero-desc">
+              Explore creative showcases, hands-on engineering sprints, and evening campus socials hosted by Loyola, Anna University, M.O.P. Vaishnav, WCC, MCC, Stella Maris, SRM, and SSN. Save your picks and try the browser-only registration flow.
+            </p>
+            <div class="hero-actions">
+              <a href="#events" class="btn btn-primary btn-lg">Browse Events</a>
+              <a href="#host" class="btn btn-secondary btn-lg">Post a Campus Event</a>
+            </div>
+            <p class="hero-disclaimer">
+              Interactive browser preview: likes, saves, poster previews, and simulated <span class="mono">CC-CHN</span> confirmations stay on your device. No real payments or bookings are processed.
+            </p>
+          </div>
+
+          <figure class="hero-media">
+            <img
+              src="./src/assets/images/hero_chennai_campus_1798520571339.jpg"
+              alt="South Indian university students gathering in a sunlit heritage courtyard in Chennai during morning hour"
+              referrerpolicy="no-referrer"
+            >
+            <figcaption class="hero-media-scrim">
+              <span class="hero-media-title">Across 8 Chennai Campuses</span>
+              <span class="hero-media-meta">Nungambakkam · Guindy · Tambaram · OMR</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="summary-strip" aria-label="Platform highlights">
+          <div class="summary-item">
+            <span class="summary-value tabular" id="statEvents">10 Events</span>
+            <span class="summary-label">Creative, Learning &amp; Social</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-value tabular">8 Colleges</span>
+            <span class="summary-label">Verified Chennai campus list</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-value tabular" id="statSaved">1 Saved</span>
+            <span class="summary-label">Stored in your browser</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-value tabular" id="statPasses">0 Passes</span>
+            <span class="summary-label">Simulated CC-CHN slips</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events Explorer Section -->
+    <section class="section" id="events">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <h2 class="section-title">Upcoming Campus Events</h2>
+            <p class="section-subtitle">
+              Filter by category, college, or entry fee. Like or save events to keep them handy in your browser, and click any card to view the schedule or try registering.
+            </p>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="region" aria-label="Filter campus events">
+          <div class="segmented" role="group" aria-label="Category filter">
+            <button type="button" class="seg-btn" data-category="All" aria-pressed="true">All</button>
+            <button type="button" class="seg-btn" data-category="Creative" aria-pressed="false">Creative</button>
+            <button type="button" class="seg-btn" data-category="Learning" aria-pressed="false">Learning</button>
+            <button type="button" class="seg-btn" data-category="Social" aria-pressed="false">Social</button>
+            <button type="button" class="seg-btn" data-category="Saved" aria-pressed="false">Saved</button>
+          </div>
+
+          <div class="filter-controls">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+              </svg>
+              <label for="searchInput" class="sr-only">Search events or clubs</label>
+              <input id="searchInput" class="input" type="search" placeholder="Search title, venue, or club">
+            </div>
+
+            <label for="collegeFilter" class="sr-only">Filter by college</label>
+            <select id="collegeFilter" class="select select-compact">
+              <option value="all">All colleges</option>
+            </select>
+
+            <label for="priceFilter" class="sr-only">Filter by entry fee</label>
+            <select id="priceFilter" class="select select-compact" style="min-width: 132px;">
+              <option value="all">All fees</option>
+              <option value="free">Free entry</option>
+              <option value="paid">Paid (₹)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-summary">
+          <span id="resultsCount" class="tabular">Showing 10 events</span>
+          <button type="button" class="filter-clear-link" id="clearFiltersBtn" hidden>Reset filters</button>
+        </div>
+
+        <div class="events-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Chennai Colleges Directory Section -->
+    <section class="section section-alt" id="colleges">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Participating Chennai Colleges</h2>
+          <p class="section-subtitle">
+            Select any campus below to filter upcoming events hosted on that college’s grounds.
+          </p>
+        </div>
+        <div class="colleges-grid" id="collegesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Host Event Submission Section (with Poster/Document Upload + Local Preview) -->
+    <section class="section" id="host">
+      <div class="container">
+        <div class="host-layout">
+          <div class="host-info">
+            <h2 class="section-title">Post a Student Event</h2>
+            <p class="section-subtitle">
+              Running a workshop, cultural evening, or study meetup? Preview your event poster or brochure locally and add it directly to your browser’s event board.
+            </p>
+            <div class="host-steps">
+              <div class="host-step">
+                <span class="host-step-title">01. Add campus details &amp; INR fee</span>
+                <span class="host-step-desc">Enter your event title, Chennai college, date, venue, and set the fee to ₹0 for free entry or an INR amount.</span>
+              </div>
+              <div class="host-step">
+                <span class="host-step-title">02. Attach poster or event brief</span>
+                <span class="host-step-desc">Select a local image (PNG, JPG, WebP) or PDF document to preview it immediately before publishing locally.</span>
+              </div>
+              <div class="host-step">
+                <span class="host-step-title">03. Saved directly in this browser</span>
+                <span class="host-step-desc">Your event appears in the main directory right away for testing registration and demo checkout flows.</span>
+              </div>
+            </div>
+            <div class="notice">
+              <strong>Local-only preview:</strong> Uploaded posters and submitted events stay inside your browser session and local storage. Nothing is uploaded to an external server.
+            </div>
+          </div>
+
+          <form class="form-panel" id="hostEventForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field-label" for="hostTitle">Event title</label>
+                <input class="input" id="hostTitle" name="title" type="text" placeholder="e.g., Besant Nagar Photo Critique" required>
+                <span class="field-error" id="err-hostTitle"></span>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label class="field-label" for="hostCollege">Host Chennai college</label>
+                  <select class="select" id="hostCollege" name="collegeId" required></select>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="hostCategory">Category</label>
+                  <select class="select" id="hostCategory" name="category" required>
+                    <option value="Creative">Creative</option>
+                    <option value="Learning">Learning</option>
+                    <option value="Social">Social</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label class="field-label" for="hostDate">Date</label>
+                  <input class="input" id="hostDate" name="date" type="date" value="2027-03-06" required>
+                  <span class="field-error" id="err-hostDate"></span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="hostFee">Entry fee (₹ INR, 0 for Free)</label>
+                  <input class="input tabular" id="hostFee" name="feeInr" type="number" min="0" max="5000" step="1" value="0">
+                  <span class="field-error" id="err-hostFee"></span>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid-2">
+                <div class="field">
+                  <label class="field-label" for="hostVenue">Venue / Block</label>
+                  <input class="input" id="hostVenue" name="venue" type="text" placeholder="e.g., Auditorium Courtyard" required>
+                  <span class="field-error" id="err-hostVenue"></span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label" for="hostClub">Organizing club</label>
+                  <input class="input" id="hostClub" name="club" type="text" placeholder="e.g., Campus Media Guild">
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="hostSummary">Short description</label>
+                <textarea class="textarea" id="hostSummary" name="summary" placeholder="Describe what students will make, learn, or experience in two crisp lines." required></textarea>
+                <span class="field-error" id="err-hostSummary"></span>
+              </div>
+
+              <div class="field">
+                <span class="field-label">Event poster or brochure (optional, local preview)</span>
+                <div id="hostUploadArea"></div>
+                <span class="field-hint">Supports PNG, JPG, WebP images or PDF / document files up to 5 MB.</span>
+              </div>
+
+              <div style="padding-top: 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+                <button type="submit" class="btn btn-primary btn-lg">Publish to Browser Board</button>
+                <button type="reset" class="btn btn-ghost" id="hostResetBtn">Clear form</button>
+              </div>
+
+              <div id="hostFeedback" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Campus Connect Chennai</div>
+          <p class="footer-copy">
+            A client-side demonstration platform for discovering Creative, Learning, and Social student events across eight Chennai college campuses. All registrations, confirmation IDs, and simulated INR payments stay inside your browser.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Explore</div>
+          <div class="footer-links">
+            <a href="#events">Upcoming Events</a>
+            <a href="#colleges">Chennai Colleges</a>
+            <a href="#host">Post an Event</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-heading">Your Browser Data</div>
+          <div class="footer-links">
+            <button type="button" style="text-align:left;" data-open-drawer="saved">Saved Events</button>
+            <button type="button" style="text-align:left;" data-open-drawer="passes">Simulated Registrations</button>
+            <button type="button" style="text-align:left;" id="resetLocalDataBtn">Clear Local Browser Data</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Campus Connect Chennai · Demo Edition</span>
+        <span>No real financial details collected · Local browser storage only</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Event Detail & Registration Modal -->
+  <div class="backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal" id="modalContainer">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Event Details</h2>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Saved & My Passes Side Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="sideDrawer" role="dialog" aria-modal="true" aria-label="Saved events and registrations" hidden>
+    <div class="modal-header">
+      <h2 class="modal-title" id="drawerHeading">Your Activity</h2>
+      <button type="button" class="modal-close" id="drawerCloseBtn" aria-label="Close panel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-tabs" role="tablist">
+      <button type="button" class="drawer-tab" role="tab" id="tabSaved" aria-selected="true" data-drawer-tab="saved">Saved Events</button>
+      <button type="button" class="drawer-tab" role="tab" id="tabPasses" aria-selected="false" data-drawer-tab="passes">My Registrations</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>
