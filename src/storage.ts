@@ -1,54 +1,36 @@
-import type { AppState, CampusEvent, RegistrationRecord } from './types';
+import type { RegistrationRecord, UiPreferences } from './types';
 
-const STORAGE_KEY = 'campus_connect_chennai_v1';
+const PREFS_KEY = 'campus_connect_chennai_ui_prefs_v2';
 
-const DEFAULT_STATE: AppState = {
+const DEFAULT_PREFS: UiPreferences = {
   likedIds: ['evt-loyola-film', 'evt-mcc-acoustic'],
   savedIds: ['evt-mcc-acoustic'],
-  registrations: [],
-  customEvents: [],
 };
 
-export function loadAppState(): AppState {
+/** Loads strictly non-privileged UI preferences (likes & saved event IDs). */
+export function loadUiPreferences(): UiPreferences {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { ...DEFAULT_STATE };
-    const parsed = JSON.parse(raw) as Partial<AppState>;
+    const raw = window.localStorage.getItem(PREFS_KEY);
+    if (!raw) return { ...DEFAULT_PREFS };
+    const parsed = JSON.parse(raw) as Partial<UiPreferences>;
     return {
-      likedIds: Array.isArray(parsed.likedIds) ? parsed.likedIds : [],
-      savedIds: Array.isArray(parsed.savedIds) ? parsed.savedIds : [],
-      registrations: Array.isArray(parsed.registrations) ? parsed.registrations : [],
-      customEvents: Array.isArray(parsed.customEvents) ? parsed.customEvents : [],
+      likedIds: Array.isArray(parsed.likedIds)
+        ? parsed.likedIds.filter((x): x is string => typeof x === 'string')
+        : [],
+      savedIds: Array.isArray(parsed.savedIds)
+        ? parsed.savedIds.filter((x): x is string => typeof x === 'string')
+        : [],
     };
   } catch {
-    return { ...DEFAULT_STATE };
+    return { ...DEFAULT_PREFS };
   }
 }
 
-export function saveAppState(state: AppState): boolean {
+export function saveUiPreferences(prefs: UiPreferences): void {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    return true;
+    window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
   } catch {
-    // Fallback: retry saving without large base64 attachments if quota exceeded
-    try {
-      const compact: AppState = {
-        ...state,
-        registrations: state.registrations.map((r) => ({
-          ...r,
-          attachmentDataUrl: undefined,
-        })),
-        customEvents: state.customEvents.map((e) => ({
-          ...e,
-          attachmentDataUrl: undefined,
-          imageUrl: e.isUserSubmitted ? undefined : e.imageUrl,
-        })),
-      };
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(compact));
-      return false;
-    } catch {
-      return false;
-    }
+    // Ignore storage quota errors for optional browser preferences
   }
 }
 
@@ -76,11 +58,4 @@ export function generateUniqueConfirmationId(existing: RegistrationRecord[]): st
     }
   }
   return `CC-CHN-${year}-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-}
-
-export function upsertCustomEvent(state: AppState, event: CampusEvent): AppState {
-  return {
-    ...state,
-    customEvents: [event, ...state.customEvents],
-  };
 }

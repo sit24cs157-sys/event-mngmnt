@@ -1,0 +1,220 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Core Identity & Validation Helpers
+    // -------------------------------------------------------------------------
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Trusted role check backed ONLY by Firebase Admin SDK custom claim.
+    // Never trusts Firestore profile docs, request payload, or client flags.
+    function isAdmin() {
+      return isSignedIn() && request.auth.token.role == 'admin';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isNonEmptyStr(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isOptionalStr(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidAgenda(agenda) {
+      return agenda is list
+        && agenda.size() <= 12
+        && (agenda.size() == 0 || (
+          agenda[0] is map
+          && agenda[0].keys().hasAll(['time', 'label'])
+          && agenda[0].keys().hasOnly(['time', 'label'])
+          && isNonEmptyStr(agenda[0].time, 1, 24)
+          && isNonEmptyStr(agenda[0].label, 1, 160)
+        ));
+    }
+
+    function isValidEventImageUrl(data) {
+      return !('imageUrl' in data) || (
+        data.imageUrl is string
+        && data.imageUrl.size() <= 500
+        && (
+          data.imageUrl == ''
+          || data.imageUrl.matches('^https://.*')
+          || data.imageUrl.matches('^\\./src/assets/images/[a-zA-Z0-9_\\-]+\\.(jpg|jpeg|png|webp)$')
+        )
+      );
+    }
+
+    function isValidEvent(data) {
+      return data.keys().hasAll([
+          'title', 'collegeId', 'collegeName', 'category',
+          'dateLabel', 'timeLabel', 'isoDate', 'venue',
+          'feeInr', 'seatsLeft', 'capacity', 'club',
+          'summary', 'description', 'requirements', 'agenda',
+          'baseLikes', 'status', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'collegeId', 'collegeName', 'category',
+          'dateLabel', 'timeLabel', 'isoDate', 'venue',
+          'feeInr', 'seatsLeft', 'capacity', 'club',
+          'summary', 'description', 'requirements', 'agenda',
+          'baseLikes', 'imageUrl', 'cropLeft', 'posterTheme',
+          'status', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && isNonEmptyStr(data.title, 3, 120)
+        && isNonEmptyStr(data.collegeId, 2, 32)
+        && data.collegeId.matches('^[a-z0-9\\-]+$')
+        && isNonEmptyStr(data.collegeName, 2, 120)
+        && data.category in ['Creative', 'Learning', 'Social']
+        && isNonEmptyStr(data.dateLabel, 3, 40)
+        && isNonEmptyStr(data.timeLabel, 3, 40)
+        && data.isoDate is string && data.isoDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && isNonEmptyStr(data.venue, 3, 140)
+        && data.feeInr is int && data.feeInr >= 0 && data.feeInr <= 50000
+        && data.capacity is int && data.capacity >= 1 && data.capacity <= 10000
+        && data.seatsLeft is int && data.seatsLeft >= 0 && data.seatsLeft <= data.capacity
+        && isNonEmptyStr(data.club, 2, 100)
+        && isNonEmptyStr(data.summary, 10, 280)
+        && isNonEmptyStr(data.description, 10, 2000)
+        && data.requirements is string && data.requirements.size() <= 400
+        && isValidAgenda(data.agenda)
+        && data.baseLikes is int && data.baseLikes >= 0 && data.baseLikes <= 1000000
+        && isValidEventImageUrl(data)
+        && (!('cropLeft' in data) || data.cropLeft is bool)
+        && (!('posterTheme' in data) || data.posterTheme in ['wcc', 'stella', 'ssn', 'loyola-eco', 'anna-tide', 'custom'])
+        && data.status in ['published', 'draft']
+        && isNonEmptyStr(data.createdBy, 1, 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRegistration(data) {
+      return data.keys().hasAll([
+          'confirmationId', 'userId', 'eventId', 'eventTitle',
+          'collegeHosted', 'dateLabel', 'timeLabel', 'venue',
+          'studentName', 'studentEmail', 'studentCollege',
+          'feeInr', 'paymentMethod', 'paymentStatus',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'confirmationId', 'userId', 'eventId', 'eventTitle',
+          'collegeHosted', 'dateLabel', 'timeLabel', 'venue',
+          'studentName', 'studentEmail', 'studentCollege',
+          'feeInr', 'paymentMethod', 'paymentStatus',
+          'attachmentName', 'attachmentSize',
+          'createdAt', 'updatedAt'
+        ])
+        && data.confirmationId is string
+        && data.confirmationId.matches('^CC-CHN-[0-9]{4}-[A-Z0-9]{6}$')
+        && isNonEmptyStr(data.userId, 1, 128)
+        && isValidId(data.eventId)
+        && isNonEmptyStr(data.eventTitle, 3, 120)
+        && isNonEmptyStr(data.collegeHosted, 2, 120)
+        && isNonEmptyStr(data.dateLabel, 3, 40)
+        && isNonEmptyStr(data.timeLabel, 3, 40)
+        && isNonEmptyStr(data.venue, 3, 140)
+        && isNonEmptyStr(data.studentName, 2, 100)
+        && isNonEmptyStr(data.studentEmail, 5, 160)
+        && data.studentEmail.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && isNonEmptyStr(data.studentCollege, 2, 140)
+        && data.feeInr is int && data.feeInr >= 0 && data.feeInr <= 50000
+        && data.paymentMethod in ['UPI', 'Card', 'Net Banking', 'None']
+        && data.paymentStatus in ['Free (Simulated)', 'Paid (Simulated)', 'Confirmed by Admin', 'Cancelled']
+        && isOptionalStr(data, 'attachmentName', 160)
+        && isOptionalStr(data, 'attachmentSize', 40)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Events Collection
+    // - Public & authenticated students can read ONLY published events
+    // - Admins (custom claim role=admin) can read all and create/update/delete
+    // -------------------------------------------------------------------------
+    match /events/{eventId} {
+      allow get: if isValidId(eventId) && (existing().status == 'published' || isAdmin());
+      allow list: if existing().status == 'published' || isAdmin();
+
+      allow create: if isAdmin()
+        && isValidId(eventId)
+        && isValidEvent(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidId(eventId)
+        && isValidEvent(incoming())
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'collegeId', 'collegeName', 'category',
+          'dateLabel', 'timeLabel', 'isoDate', 'venue',
+          'feeInr', 'seatsLeft', 'capacity', 'club',
+          'summary', 'description', 'requirements', 'agenda',
+          'baseLikes', 'imageUrl', 'cropLeft', 'posterTheme',
+          'status', 'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidId(eventId);
+    }
+
+    // -------------------------------------------------------------------------
+    // Registrations Collection (Contains Student PII)
+    // - Students can create ONLY their own record for a published event
+    // - Students can read/list ONLY their own records (userId == auth.uid)
+    // - Only admins (custom claim role=admin) can read all, update status, or delete
+    // -------------------------------------------------------------------------
+    match /registrations/{registrationId} {
+      allow get: if isValidId(registrationId)
+        && isSignedIn()
+        && (existing().userId == request.auth.uid || isAdmin());
+
+      allow list: if isSignedIn()
+        && (existing().userId == request.auth.uid || isAdmin());
+
+      allow create: if isSignedIn()
+        && isValidId(registrationId)
+        && isValidRegistration(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().paymentStatus in ['Free (Simulated)', 'Paid (Simulated)']
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/events/$(incoming().eventId))
+        && get(/databases/$(database)/documents/events/$(incoming().eventId)).data.status == 'published';
+
+      allow update: if isAdmin()
+        && isValidId(registrationId)
+        && isValidRegistration(incoming())
+        && incoming().userId == existing().userId
+        && incoming().eventId == existing().eventId
+        && incoming().confirmationId == existing().confirmationId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['paymentStatus', 'updatedAt']);
+
+      allow delete: if isAdmin() && isValidId(registrationId);
+    }
+  }
+}

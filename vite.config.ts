@@ -20,6 +20,7 @@ const SKIP_DIRS = new Set([
   'node_modules',
   'dist',
   'build',
+  'functions',
   '.git',
   '.aistudio',
   '.build-outputs',

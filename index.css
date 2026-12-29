@@ -1800,6 +1800,226 @@ img {
 }
 
 /* ==========================================================================
+   Firebase Setup Banner, Auth Modal & Admin Dashboard
+   ========================================================================== */
+.setup-banner {
+  background-color: var(--accent-warm-soft);
+  border-bottom: 1px solid #e6c69c;
+  color: #4f2c08;
+  padding-block: 12px;
+  font-size: 0.85rem;
+}
+
+.setup-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+
+.setup-banner strong {
+  color: #3a1f04;
+}
+
+.setup-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background-color: var(--canvas);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  font-size: 0.84rem;
+}
+
+.setup-code-box {
+  padding: 12px 14px;
+  background-color: var(--surface-deep);
+  color: #e6f2f5;
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background-color: var(--surface-tint);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.auth-tab {
+  min-height: 38px;
+  padding: 6px 8px;
+  border-radius: var(--r-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.auth-tab:hover {
+  color: var(--ink);
+}
+
+.auth-tab[aria-selected="true"] {
+  background-color: var(--surface);
+  color: var(--surface-deep);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 33, 38, 0.08);
+}
+
+.auth-gate-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-gate-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--surface-deep);
+}
+
+.admin-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.admin-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+}
+
+.admin-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-identity strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--surface-deep);
+}
+
+.admin-identity span {
+  font-size: 0.8125rem;
+  color: var(--ink-subtle);
+}
+
+.admin-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+  font-size: 0.85rem;
+}
+
+.admin-table th,
+.admin-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.admin-table th {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-subtle);
+  background-color: #fbfaf7;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.status-text-published {
+  color: var(--success);
+  font-weight: 600;
+}
+
+.status-text-draft {
+  color: var(--accent-warm);
+  font-weight: 600;
+}
+
+.danger-text-btn {
+  color: var(--danger);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+
+.danger-text-btn:hover {
+  background-color: var(--danger-soft);
+}
+
+.account-summary-box {
+  padding: 14px 16px;
+  background-color: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+}
+
+.loading-state {
+  grid-column: 1 / -1;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background-color: var(--surface);
+}
+
+/* ==========================================================================
    Quiet Footer
    ========================================================================== */
 .site-footer {

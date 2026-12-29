@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "CampusEvent": {
+      "title": "CampusEvent",
+      "description": "Student campus event published or drafted by an admin-claim account for Chennai colleges.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "collegeId": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[a-z0-9-]+$" },
+        "collegeName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Creative", "Learning", "Social"] },
+        "dateLabel": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "timeLabel": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "isoDate": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "venue": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "feeInr": { "type": "integer", "description": "INR fee between 0 (Free) and 50000" },
+        "seatsLeft": { "type": "integer" },
+        "capacity": { "type": "integer" },
+        "club": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "summary": { "type": "string", "minLength": 10, "maxLength": 280 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "requirements": { "type": "string", "maxLength": 400 },
+        "agenda": { "type": "array", "description": "Up to 12 program slots" },
+        "baseLikes": { "type": "integer" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "cropLeft": { "type": "boolean" },
+        "posterTheme": { "type": "string", "enum": ["wcc", "stella", "ssn", "loyola-eco", "anna-tide", "custom"] },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "collegeId",
+        "collegeName",
+        "category",
+        "dateLabel",
+        "timeLabel",
+        "isoDate",
+        "venue",
+        "feeInr",
+        "seatsLeft",
+        "capacity",
+        "club",
+        "summary",
+        "description",
+        "requirements",
+        "agenda",
+        "baseLikes",
+        "status",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Student registration record owned by a Firebase Auth UID. Only owner and admin-claim accounts can read.",
+      "type": "object",
+      "properties": {
+        "confirmationId": { "type": "string", "pattern": "^CC-CHN-[0-9]{4}-[A-Z0-9]{6}$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "eventId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "eventTitle": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "collegeHosted": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "dateLabel": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "timeLabel": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "venue": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "studentEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "studentCollege": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "feeInr": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "Card", "Net Banking", "None"] },
+        "paymentStatus": { "type": "string", "enum": ["Free (Simulated)", "Paid (Simulated)", "Confirmed by Admin", "Cancelled"] },
+        "attachmentName": { "type": "string", "maxLength": 160 },
+        "attachmentSize": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "confirmationId",
+        "userId",
+        "eventId",
+        "eventTitle",
+        "collegeHosted",
+        "dateLabel",
+        "timeLabel",
+        "venue",
+        "studentName",
+        "studentEmail",
+        "studentCollege",
+        "feeInr",
+        "paymentMethod",
+        "paymentStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/CampusEvent" },
+      "description": "Published events are readable by public/students; draft reading and all writes require Firebase Auth custom claim role=admin."
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Student PII and simulated CC-CHN registrations. Students can create/read only their own records; admins with role=admin can view and manage all records."
+    }
+  }
+}
